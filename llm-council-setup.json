@@ -1,0 +1,76 @@
+{
+  "name": "LLM-Council",
+  "generated": "2026-05-16",
+  "claude_code": {
+    "host": "Claude Code on the Web",
+    "docs": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "model": "claude-opus-4-7[1m]",
+    "container": {
+      "type": "managed-remote",
+      "ephemeral": true,
+      "os": "Linux 6.18.5",
+      "fresh_clone_per_session": true
+    }
+  },
+  "repository": {
+    "owner": "nicholaskoumalatsos-cloud",
+    "name": "LLM-Council",
+    "working_branch": "claude/export-llm-setup-Is3CU",
+    "github_scope": ["nicholaskoumalatsos-cloud/llm-council"],
+    "gh_cli_available": false,
+    "github_via": "mcp__github__* tools"
+  },
+  "mcp_servers": [
+    { "name": "GitHub",           "purpose": "Repos, PRs, issues, CI",                  "tool_prefix": "mcp__github__" },
+    { "name": "Supabase",         "purpose": "Postgres projects, migrations, edge fns", "tool_prefix": "mcp__d4fb3e46__" },
+    { "name": "Vercel",           "purpose": "Deployments, projects, logs, domains",    "tool_prefix": "mcp__0d54dcf7__" },
+    { "name": "Slack",            "purpose": "Messages, canvases, search",              "tool_prefix": "mcp__f20ae3a0__" },
+    { "name": "Gmail",            "purpose": "Drafts, labels, threads, search",         "tool_prefix": "mcp__c98eaa44__" },
+    { "name": "Google Calendar",  "purpose": "Events, calendars, scheduling",           "tool_prefix": "mcp__7ed7badb__" },
+    { "name": "Google Drive",     "purpose": "File search, read, create, copy",         "tool_prefix": "mcp__7d45dd3c__" },
+    { "name": "Calendly",         "purpose": "Event types, availability, bookings",    "tool_prefix": "mcp__c314f0c0__" },
+    { "name": "Canva",            "purpose": "Designs, brand templates, exports",       "tool_prefix": "mcp__770cfbf8__" },
+    { "name": "Klaviyo",          "purpose": "Campaigns, flows, profiles, templates",   "tool_prefix": "mcp__46ccdd7f__" },
+    { "name": "QuickBooks Online","purpose": "Accounting, sales, payroll, catalog",     "tool_prefix": "mcp__7619d241__" },
+    { "name": "Zapier (Email)",   "purpose": "Outbound email via Zapier",               "tool_prefix": "mcp__30c3acea__" },
+    { "name": "Auth helper",      "purpose": "OAuth flow completion",                   "tool_prefix": "mcp__2768be29__" }
+  ],
+  "skills": [
+    { "name": "session-start-hook",      "purpose": "Author SessionStart hooks" },
+    { "name": "update-config",           "purpose": "Edit settings.json (permissions, hooks, env)" },
+    { "name": "keybindings-help",        "purpose": "Customize ~/.claude/keybindings.json" },
+    { "name": "simplify",                "purpose": "Review changed code for reuse/quality" },
+    { "name": "fewer-permission-prompts","purpose": "Allowlist common read-only tools" },
+    { "name": "loop",                    "purpose": "Run a prompt/command on an interval" },
+    { "name": "claude-api",              "purpose": "Build/migrate Anthropic SDK apps" },
+    { "name": "init",                    "purpose": "Generate CLAUDE.md for the codebase" },
+    { "name": "review",                  "purpose": "Review a pull request" },
+    { "name": "security-review",         "purpose": "Security review of branch changes" }
+  ],
+  "git_rules": {
+    "working_branch_only": true,
+    "push_command": "git push -u origin <branch>",
+    "retry_on_network_error": { "max_attempts": 4, "backoff_seconds": [2, 4, 8, 16] },
+    "auto_open_draft_pr": true,
+    "forbid_destructive_without_consent": [
+      "git reset --hard",
+      "git push --force",
+      "git clean -f",
+      "git branch -D",
+      "git checkout ."
+    ],
+    "forbid_hook_bypass": ["--no-verify", "--no-gpg-sign"]
+  },
+  "not_portable": [
+    "OAuth tokens — recipient must re-authenticate each integration",
+    "Account-scoped data (Klaviyo lists, QBO ledgers, Calendly events, Slack channels, etc.)",
+    "Repository contents — repo is currently empty"
+  ],
+  "recreate_steps": [
+    "Create a Claude Code on the Web account",
+    "Clone or fork the target repo into the new workspace",
+    "Settings → Integrations → connect each MCP server listed above (OAuth into recipient's accounts)",
+    "Install custom skills if any are not bundled by default",
+    "Open a session against the cloned repo — harness recreates the environment"
+  ]
+}
